@@ -1,0 +1,97 @@
+body {
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+.symbol-selector {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: block;
+}
+
+.symbol-selector .symbol-selector-button {
+    height: 100px;
+    aspect-ratio: 1;
+    font-size: 70px;
+    
+}
+
+.game-area {
+    height: 600px;
+    aspect-ratio: 1;
+    box-sizing: border-box;
+    position: fixed;
+    top: calc(50% - 300px);
+    left: calc(50% - 300px);
+    display: none;
+}
+
+.board {
+    height: 420px;
+    width: 420px;
+    position: absolute;
+    top: 80px;
+    left: calc(50% - 210px);
+    box-sizing: border-box;
+    border: 1px solid black;
+    display: grid;
+    grid-template-columns: repeat(3, 140px);
+    grid-template-rows: repeat(3, 140px);
+}
+
+.board .cell {
+    height: 140px;
+    width: 140px;
+    box-sizing: border-box;
+    border: 1px solid black;
+    font-size: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: default;
+}
+
+.board .cell.player {
+    background-color: rgb(135, 235, 135);
+}
+
+.board .cell.opponent {
+    background-color: rgb(235, 135, 135);
+}
+
+
+
+.board .cell.empty {
+    color: gray;
+}
+
+.game-area .controls,
+.game-area .turn-text {
+    height: 60px;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    bottom: 10px;
+}
+
+.game-area .turn-text {
+    top: 10px;
+    font-size: 30px;
+}
+
+.game-area .controls .control-button {
+    height: 50px;
+    padding: 0 5px;
+    box-sizing: border-box;
+    font-size: 18px;
+
+    margin: 0 5px;
+}

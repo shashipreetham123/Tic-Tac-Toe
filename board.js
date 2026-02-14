@@ -46,10 +46,13 @@ function createBoard() {
 
                 if (winner.status == "win" && winner.player == selectedSymbol) {
                     const combo = winner.combination
-                    combo.forEach(num => {
+                    combo.forEach((num, i) => {
                         const c = document.querySelector(`.cell[data-sno="${num}"]`)
-                        c.classList.add("player")
 
+                        setTimeout(() => {
+                            c.classList.add("player")
+
+                        }, i * 50);
                     })
                     turnText.innerHTML = getSymbol(selectedSymbol) + " Wins"
 
@@ -57,8 +60,7 @@ function createBoard() {
 
                 }
                 if (winner.status == "draw") {
-                    turnText.innerHTML = "Draw"
-                    removePointerEvents()
+                    gameDraw()
                 }
 
                 if (winner.status == "can-go-on") {
@@ -87,6 +89,21 @@ function createBoard() {
     }
 }
 
+function gameDraw() {
+    turnText.innerHTML = "Draw"
+    removePointerEvents()
+
+
+
+    document.querySelectorAll(".cell").forEach((cell, i) => {
+        setTimeout(() => {
+            cell.classList.add("draw")
+
+        }, i * 50);
+    })
+
+}
+
 function removePointerEvents() {
     const cells = document.querySelectorAll(".cell")
     cells.forEach(cell => {
@@ -112,10 +129,12 @@ function nextTurn() {
 
         if (winner.status == "win" && winner.player == opponent(selectedSymbol)) {
             const combo = winner.combination
-            combo.forEach(num => {
+            combo.forEach((num, i) => {
                 const c = document.querySelector(`.cell[data-sno="${num}"]`)
-                c.classList.add("opponent")
-                
+                setTimeout(() => {
+                    c.classList.add("opponent")
+
+                }, (i) * 50);
             })
 
             turnText.innerHTML = getSymbol(opponent(selectedSymbol)) + " Wins"
@@ -123,8 +142,8 @@ function nextTurn() {
 
         }
         if (winner.status == "draw") {
-            turnText.innerHTML = "Draw"
-            removePointerEvents()
+            gameDraw()
+
         }
 
         if (winner.status == "can-go-on") {

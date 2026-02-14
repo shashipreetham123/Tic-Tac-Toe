@@ -4,6 +4,9 @@ body {
     position: fixed;
     top: 0;
     left: 0;
+    background-color: blueviolet;
+
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif
 }
 
 .symbol-selector {
@@ -18,7 +21,16 @@ body {
     height: 100px;
     aspect-ratio: 1;
     font-size: 70px;
-    
+    background-color: transparent;
+    border: none;
+    outline: none;
+}
+.symbol-selector .symbol-selector-button:hover{
+    color: aquamarine;
+    cursor: pointer;
+}
+.symbol-selector .symbol-selector-button:active {
+    color: rgb(97, 196, 163);
 }
 
 .game-area {
@@ -38,7 +50,6 @@ body {
     top: 80px;
     left: calc(50% - 210px);
     box-sizing: border-box;
-    border: 1px solid black;
     display: grid;
     grid-template-columns: repeat(3, 140px);
     grid-template-rows: repeat(3, 140px);
@@ -48,7 +59,7 @@ body {
     height: 140px;
     width: 140px;
     box-sizing: border-box;
-    border: 1px solid black;
+    border: 5px solid black;
     font-size: 100px;
     display: flex;
     justify-content: center;
@@ -56,18 +67,58 @@ body {
     cursor: default;
 }
 
+.cell:nth-child(1) {
+    border-left-color: transparent;
+    border-top-color: transparent;
+}
+
+.cell:nth-child(2) {
+    border-top-color: transparent;
+}
+
+.cell:nth-child(3) {
+    border-right-color: transparent;
+    border-top-color: transparent;
+}
+
+.cell:nth-child(4) {
+    border-left-color: transparent;
+}
+
+.cell:nth-child(6) {
+    border-right-color: transparent;
+}
+
+.cell:nth-child(7) {
+    border-left-color: transparent;
+    border-bottom-color: transparent;
+}
+
+.cell:nth-child(9) {
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+}
+
+.cell:nth-child(8) {
+    border-bottom-color: transparent;
+}
+
+
 .board .cell.player {
-    background-color: rgb(135, 235, 135);
+    color: rgb(135, 235, 135);
 }
 
 .board .cell.opponent {
-    background-color: rgb(235, 135, 135);
+    color: rgb(235, 135, 135);
+}
+
+.board .cell.draw {
+    color: rgb(83, 83, 83);
 }
 
 
-
 .board .cell.empty {
-    color: gray;
+    color: rgb(73, 73, 73);
 }
 
 .game-area .controls,
@@ -89,9 +140,20 @@ body {
 
 .game-area .controls .control-button {
     height: 50px;
-    padding: 0 5px;
+    padding: 0 10px;
+    background-color: rgb(68, 224, 164);
+    border: none;
+    outline: none;
     box-sizing: border-box;
     font-size: 18px;
-
     margin: 0 5px;
+    border-radius: 3px;
+}
+
+.game-area .controls .control-button:hover{
+    background-color: rgb(68, 216, 224);
+}
+
+.game-area .controls .control-button:active{
+    background-color: rgb(55, 171, 177);
 }

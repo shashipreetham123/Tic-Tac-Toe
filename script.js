@@ -1,5 +1,3 @@
-
-
 function opponent(player) {
     return (player == "X") ? "O" : "X"
 }
@@ -44,7 +42,7 @@ function findWinner(board) {
     return {status: "draw", player: null, combination: null};
 }
 
-function minimax(board, depth, isMaximizing, ai) {
+function minimax(board, depth, alpha, beta, isMaximizing, ai) {
 
     const winner = findWinner(board)
 
@@ -65,9 +63,14 @@ function minimax(board, depth, isMaximizing, ai) {
             for (let j = 0; j < 3; j++) {
                 if(board[i][j] != ".") continue
                 board[i][j] = ai
-                let score = minimax(board, depth + 1, false, ai)
+                let score = minimax(board, depth + 1, alpha, beta, false, ai)
                 bestScore = Math.max(bestScore, score)
+                alpha = Math.max(alpha, bestScore)
                 board[i][j] = "."
+
+                if (alpha >= beta) {
+                    return bestScore
+                }
             }
         }
         return bestScore
@@ -77,10 +80,15 @@ function minimax(board, depth, isMaximizing, ai) {
             for (let j = 0; j < 3; j++) {
                 if (board[i][j] != ".") continue
                 board[i][j] = opponent(ai)
-                let score = minimax(board, depth + 1, true, ai)
+                let score = minimax(board, depth + 1, alpha, beta, true, ai)
                 bestScore = Math.min(bestScore, score)
 
+                beta = Math.min(beta, bestScore)
                 board[i][j] = "."
+
+                if (alpha >= beta) {
+                    return bestScore
+                }
             }
         }
         return bestScore
@@ -97,7 +105,7 @@ function bestMove(board, player) {
         for (let j = 0; j < 3; j++) {
             if (board[i][j] != ".") continue
             board[i][j] = player
-            let score = minimax(board, 1, false, player)
+            let score = minimax(board, 1, -Infinity, Infinity, false, player)
             if (bestScore < score) {
                 bestScore = score
                 move = [i, j]
